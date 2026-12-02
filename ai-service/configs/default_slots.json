@@ -1,0 +1,16 @@
+{
+  "frame_width": 1280,
+  "frame_height": 720,
+  "slots": [
+    {"slot_code": "A-01", "zone": "Zone A", "slot_type": "standard", "polygon": [[0.05, 0.12], [0.21, 0.12], [0.21, 0.36], [0.05, 0.36]]},
+    {"slot_code": "A-02", "zone": "Zone A", "slot_type": "standard", "polygon": [[0.23, 0.12], [0.39, 0.12], [0.39, 0.36], [0.23, 0.36]]},
+    {"slot_code": "A-03", "zone": "Zone A", "slot_type": "ev",       "polygon": [[0.41, 0.12], [0.57, 0.12], [0.57, 0.36], [0.41, 0.36]]},
+    {"slot_code": "A-04", "zone": "Zone A", "slot_type": "ev",       "polygon": [[0.59, 0.12], [0.75, 0.12], [0.75, 0.36], [0.59, 0.36]]},
+    {"slot_code": "A-05", "zone": "Zone A", "slot_type": "disabled", "polygon": [[0.77, 0.12], [0.93, 0.12], [0.93, 0.36], [0.77, 0.36]]},
+    {"slot_code": "B-01", "zone": "Zone B", "slot_type": "standard", "polygon": [[0.05, 0.62], [0.21, 0.62], [0.21, 0.88], [0.05, 0.88]]},
+    {"slot_code": "B-02", "zone": "Zone B", "slot_type": "standard", "polygon": [[0.23, 0.62], [0.39, 0.62], [0.39, 0.88], [0.23, 0.88]]},
+    {"slot_code": "B-03", "zone": "Zone B", "slot_type": "vip",      "polygon": [[0.41, 0.62], [0.57, 0.62], [0.57, 0.88], [0.41, 0.88]]},
+    {"slot_code": "B-04", "zone": "Zone B", "slot_type": "vip",      "polygon": [[0.59, 0.62], [0.75, 0.62], [0.75, 0.88], [0.59, 0.88]]},
+    {"slot_code": "R-01", "zone": "Restricted", "slot_type": "restricted", "polygon": [[0.77, 0.62], [0.93, 0.62], [0.93, 0.88], [0.77, 0.88]]}
+  ]
+}

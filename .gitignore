@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime Data & Media
+backend/uploads/
+backend/evidence/
+ai-service/models/*.pt
+ai-service/uploads/
+*.mp4
+*.avi
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

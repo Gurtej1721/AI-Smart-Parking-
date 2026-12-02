@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParkingSlotShared",
+  "type": "object",
+  "required": ["id", "slot_code", "zone", "slot_type", "occupancy_status", "polygon_coords"],
+  "properties": {
+    "id": { "type": "integer" },
+    "slot_code": { "type": "string" },
+    "zone": { "type": "string" },
+    "slot_type": { "enum": ["standard", "ev", "disabled", "vip", "restricted"] },
+    "occupancy_status": { "enum": ["available", "occupied", "uncertain", "maintenance"] },
+    "violation_active": { "type": "boolean" },
+    "polygon_coords": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "number" },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "map_rect": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" }
+      }
+    }
+  }
+}

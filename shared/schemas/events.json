@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIEventContracts",
+  "type": "object",
+  "properties": {
+    "occupancy_event": {
+      "type": "object",
+      "required": ["slot_id", "new_status", "confidence", "is_simulated", "occurred_at"],
+      "properties": {
+        "slot_id": { "type": "integer" },
+        "video_source_id": { "type": ["integer", "null"] },
+        "ai_session_id": { "type": ["integer", "null"] },
+        "new_status": { "enum": ["available", "occupied", "uncertain"] },
+        "vehicle_type": { "type": ["string", "null"] },
+        "tracker_id": { "type": ["integer", "null"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "is_simulated": { "type": "boolean" },
+        "occurred_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "violation_event": {
+      "type": "object",
+      "required": ["event_type", "severity", "ai_confidence", "is_simulated", "dedup_key", "occurred_at"],
+      "properties": {
+        "event_type": {
+          "enum": [
+            "unauthorized_parking",
+            "wrong_slot_parking",
+            "double_parking",
+            "restricted_zone_parking",
+            "outside_designated_space",
+            "reservation_conflict"
+          ]
+        },
+        "severity": { "enum": ["low", "medium", "high", "critical"] },
+        "slot_id": { "type": ["integer", "null"] },
+        "reservation_id": { "type": ["integer", "null"] },
+        "video_source_id": { "type": ["integer", "null"] },
+        "ai_session_id": { "type": ["integer", "null"] },
+        "tracker_id": { "type": ["integer", "null"] },
+        "vehicle_type": { "type": ["string", "null"] },
+        "ai_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "is_simulated": { "type": "boolean" },
+        "evidence_image_base64": { "type": ["string", "null"] },
+        "description": { "type": "string" },
+        "dedup_key": { "type": "string" },
+        "occurred_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

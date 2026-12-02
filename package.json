@@ -1,0 +1,12 @@
+{
+  "name": "smart-parking-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:stack": "powershell -ExecutionPolicy Bypass -File ./scripts/start_local.ps1",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test",
+    "test:all": "powershell -ExecutionPolicy Bypass -File ./scripts/run_all_tests.ps1"
+  }
+}

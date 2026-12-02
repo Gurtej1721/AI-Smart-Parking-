@@ -1,0 +1,78 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartpark-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smart_parking}
+      POSTGRES_USER: ${POSTGRES_USER:-smartpark}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartpark_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartpark} -d ${POSTGRES_DB:-smart_parking}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartpark-backend
+    environment:
+      APP_NAME: ${APP_NAME:-SmartPark AI}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-smartpark}:${POSTGRES_PASSWORD:-smartpark_dev_password}@postgres:5432/${POSTGRES_DB:-smart_parking}
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-long-random-secret-key-in-production-32chars-min}
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-ai-internal-shared-secret-change-me}
+      AI_SERVICE_URL: http://ai-service:8001
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+      UPLOAD_DIR: /app/uploads
+      EVIDENCE_DIR: /app/evidence
+    ports:
+      - "8000:8000"
+    volumes:
+      - shared_uploads:/app/uploads
+      - evidence_data:/app/evidence
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: smartpark-ai-service
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      BACKEND_INTERNAL_URL: http://backend:8000
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-ai-internal-shared-secret-change-me}
+      YOLO_MODEL_PATH: /app/models/yolov8n.pt
+      YOLO_CONFIDENCE_THRESHOLD: ${YOLO_CONFIDENCE_THRESHOLD:-0.40}
+      OCCUPANCY_IOU_THRESHOLD: ${OCCUPANCY_IOU_THRESHOLD:-0.25}
+      DETECTION_TARGET_FPS: ${DETECTION_TARGET_FPS:-5.0}
+    ports:
+      - "8001:8001"
+    volumes:
+      - shared_uploads:/app/uploads
+      - yolo_models:/app/models
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smartpark-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  shared_uploads:
+  evidence_data:
+  yolo_models:

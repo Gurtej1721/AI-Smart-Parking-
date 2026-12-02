@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {"rule_type": "restricted_zone_parking", "is_enabled": true, "min_confidence": 0.40, "temporal_threshold_seconds": 2.5, "severity": "critical"},
+    {"rule_type": "reservation_conflict", "is_enabled": true, "min_confidence": 0.45, "temporal_threshold_seconds": 3.0, "severity": "high"},
+    {"rule_type": "unauthorized_parking", "is_enabled": true, "min_confidence": 0.45, "temporal_threshold_seconds": 3.5, "severity": "high"},
+    {"rule_type": "wrong_slot_parking", "is_enabled": true, "min_confidence": 0.45, "temporal_threshold_seconds": 3.0, "severity": "medium"},
+    {"rule_type": "double_parking", "is_enabled": true, "min_confidence": 0.45, "temporal_threshold_seconds": 3.0, "severity": "high"},
+    {"rule_type": "outside_designated_space", "is_enabled": true, "min_confidence": 0.45, "temporal_threshold_seconds": 4.0, "severity": "medium"}
+  ]
+}

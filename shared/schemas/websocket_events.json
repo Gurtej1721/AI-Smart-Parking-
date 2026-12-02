@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebSocketEvent",
+  "type": "object",
+  "required": ["event", "timestamp", "payload"],
+  "properties": {
+    "event": {
+      "enum": [
+        "slot_occupancy_updated",
+        "reservation_created",
+        "reservation_expired",
+        "reservation_cancelled",
+        "vehicle_detected",
+        "violation_generated",
+        "security_alert_acknowledged",
+        "security_alert_resolved",
+        "ai_service_status_changed",
+        "video_source_disconnected"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" }
+  }
+}
